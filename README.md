@@ -25,7 +25,7 @@ Open the URL it prints (the site lives under `/portfolio`).
 - `src/data/site.ts`: all home-page text, headings and button labels
 - `src/content/projects/*.md`: one file per project card
 - `public/Adhil_PK_CV.pdf`: the CV (replace the file, keep the name)
-- `public/og.png`: link-preview image. It is a fixed picture showing the name, headline, title and location, so replace it (1200 × 630) if those change
+- `public/og.png`: link-preview image. It is a fixed picture showing the name, title and `ogTagline`, so replace it (1200 × 630) if those change
 
 ## Add a project
 
@@ -37,6 +37,7 @@ title: My Project
 company: Company name # optional
 period: 2024 – 2025 # optional
 summary: One line about the project.
+categories: [AI, EdTech] # filter buttons it appears under; [] for All only
 highlights:
   - "What you built"
   - "Another thing you built"

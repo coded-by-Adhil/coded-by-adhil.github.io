@@ -4,6 +4,7 @@ company: Trogon Media
 period: 2023 – 2024
 order: 6
 summary: Owned end-to-end delivery of an e-commerce platform, with checkout safeguards against duplicate or failed orders.
+categories: [E-commerce]
 highlights:
   - "Product catalogue and order data model"
   - "REST API for concurrent checkout"

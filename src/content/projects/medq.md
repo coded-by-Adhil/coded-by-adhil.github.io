@@ -4,6 +4,7 @@ company: Trogon Media
 period: 2023 – 2024
 order: 4
 summary: A healthcare platform where patients find and book nearby doctors and lab tests and keep their records, with a separate dashboard for doctors.
+categories: [HealthTech]
 highlights:
   - "Location-based search for nearby doctors and lab tests"
   - "Booking for appointments, blood tests, ECGs and check-ups"

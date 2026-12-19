@@ -4,6 +4,7 @@ company: Coffee AI
 period: May 2025 – Sep 2025
 order: 1
 summary: Rebuilt the data layer of an AI tutor as a knowledge graph, so pages loaded faster and the LLM could reason over connected concepts.
+categories: [AI, EdTech]
 highlights:
   - "Neo4j knowledge-graph schema with concept dependencies as native relationships"
   - "Data pipeline converting database records into structured Markdown"

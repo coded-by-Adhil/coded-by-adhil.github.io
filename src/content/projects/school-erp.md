@@ -4,6 +4,7 @@ company: Trogon Media
 period: 2023 – 2024
 order: 5
 summary: School management systems for Albirr Schools and AMMHS, covering student and staff records, fees, payroll, attendance and the yearly class rollover.
+categories: [ERP, EdTech]
 highlights:
   - "Student and teacher records with a fee ledger"
   - "Teacher payroll, attendance and leave approvals"

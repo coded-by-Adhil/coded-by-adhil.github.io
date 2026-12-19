@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../lib/content';
 import { url } from '../lib/url';
 ---
@@ -6,16 +7,50 @@ import { url } from '../lib/url';
 <header class="sticky top-0 z-10 border-b border-line bg-bg/95 backdrop-blur-sm">
   <nav aria-label="Main" class="container-page flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 md:py-3.5">
     <a href={url()} class="flex min-h-11 items-center gap-2.5 text-ink no-underline hover:text-ink">
-      <span aria-hidden="true" class="flex size-9 items-center justify-center rounded-[9px] bg-ink font-mono text-[13px] text-white">{site.ui.monogram}</span>
+      <span aria-hidden="true" class="flex size-9 items-center justify-center rounded-[9px] bg-ink font-mono text-[13px] text-card">{site.ui.monogram}</span>
       <span class="font-heading text-lg font-bold">{site.name}</span>
     </a>
-    <ul class="order-last flex w-full justify-between text-[15px] font-medium md:order-none md:ml-auto md:w-auto md:gap-[22px]">
+    <ul class="order-last flex w-full justify-between text-[15px] font-medium md:order-none md:ml-auto md:w-auto md:gap-[22px]" id="nav-links">
       {site.ui.nav.map((item) => (
         <li>
-          <a href={url(`#${item.id}`)} class="inline-flex min-h-9 items-center text-ink no-underline hover:text-accent">{item.label}</a>
+          <a href={url(`#${item.id}`)} class="nav-link" data-section={item.id}>{item.label}</a>
         </li>
       ))}
     </ul>
-    <a href={url(site.cvPath)} class="btn btn-solid !min-h-11 !px-[18px] md:ml-1.5">{site.ui.downloadCv}</a>
+    <div class="flex items-center gap-2 md:ml-1.5">
+      <ThemeToggle />
+      <a href={url(site.cvPath)} class="btn btn-solid !min-h-11 !px-3.5 sm:!px-[18px]">{site.ui.downloadCv}</a>
+    </div>
   </nav>
 </header>
+
+<script>
+  // Mark the nav link for the section currently being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#nav-links a')];
+  const sections = links.map((link) => document.getElementById(link.dataset.section!)!);
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    const line = window.innerHeight * 0.35;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let current = -1;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= line) current = i;
+    });
+    if (atEnd) current = sections.length - 1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+</script>

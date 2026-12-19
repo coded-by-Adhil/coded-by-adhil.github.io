@@ -10,6 +10,7 @@ import grotesk700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
 import { site } from '../lib/content';
 import { url } from '../lib/url';
 
@@ -23,7 +24,7 @@ const { title, description } = Astro.props;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname.replace(/\/?$/, '/'));
 const image = absolute(url('og.png'));
-const imageAlt = `${site.name} – ${site.title}`;
+const imageAlt = `${site.name} – ${site.title}. ${site.ogTagline}`;
 ---
 
 <!doctype html>
@@ -35,9 +36,28 @@ const imageAlt = `${site.name} – ${site.title}`;
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('favicon-32.png')} type="image/png" sizes="32x32" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
     <meta name="theme-color" content="#F6F5F1" />
+    <script is:inline>
+      // Runs before the first paint so the page never flashes the wrong theme.
+      (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          let saved = null;
+          try {
+            saved = localStorage.getItem('theme');
+          } catch {}
+          const theme = saved === 'light' || saved === 'dark' ? saved : system.matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#121212' : '#F6F5F1');
+        };
+        apply();
+        system.addEventListener('change', apply);
+      })();
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -59,11 +79,32 @@ const imageAlt = `${site.name} – ${site.title}`;
     <link rel="preload" href={grotesk700} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a href="#main" class="sr-only z-20 rounded-lg bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{site.ui.skipLink}</a>
+    <a href="#main" class="sr-only z-20 rounded-lg bg-ink px-4 py-3 text-card focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{site.ui.skipLink}</a>
     <Nav />
     <main id="main" tabindex="-1" class="container-page focus:outline-none">
       <slot />
     </main>
     <Footer />
+    <MobileBar />
+    <script>
+      // Fade sections in as they arrive. Only those still below the screen are hidden first.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.remove('reveal-pending');
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -40px' },
+        );
+        for (const section of document.querySelectorAll('[data-reveal]')) {
+          if (section.getBoundingClientRect().top < window.innerHeight) continue;
+          section.classList.add('reveal', 'reveal-pending');
+          observer.observe(section);
+        }
+      }
+    </script>
   </body>
 </html>

@@ -4,6 +4,7 @@ company: Trogon Media
 period: 2023 – 2024
 order: 3
 summary: Core developer on a learning platform powering branded web portals and mobile apps for 150+ schools, training providers and exam-coaching institutes.
+categories: [EdTech]
 highlights:
   - "Database design for courses, exams, student batches and attendance"
   - "Batch-based access control for each student group"

@@ -5,13 +5,42 @@ import { site } from '../../lib/content';
 import { getProjects } from '../../lib/projects';
 
 const projects = await getProjects();
+const filters = [site.ui.filterAll, ...site.projectFilters];
 ---
 
-<section id="projects" aria-label={site.ui.projects.heading} class="pt-24 pb-10">
+<section id="projects" data-reveal aria-label={site.ui.projects.heading} class="pt-20 pb-10">
   <SectionHeading {...site.ui.projects} />
-  <ul class="grid gap-6 md:grid-cols-2">
+
+  <!-- Hidden until the script runs: the buttons do nothing without it. -->
+  <div id="project-filters" role="group" aria-label={site.ui.filterLabel} class="mb-6 flex flex-wrap gap-2" hidden>
+    {filters.map((filter, i) => (
+      <button type="button" class="filter" data-filter={i === 0 ? '' : filter} aria-pressed={i === 0 ? 'true' : 'false'}>{filter}</button>
+    ))}
+  </div>
+  <p id="filter-status" class="sr-only" role="status" data-label={site.ui.filterCount}></p>
+
+  <ul id="project-grid" class="grid gap-6 md:grid-cols-2">
     {projects.map((project) => (
-      <li class="min-w-0"><ProjectCard project={project} /></li>
+      <li class="min-w-0" data-categories={project.data.categories.join('|')}><ProjectCard project={project} /></li>
     ))}
   </ul>
 </section>
+
+<script>
+  const group = document.getElementById('project-filters')!;
+  const status = document.getElementById('filter-status')!;
+  const buttons = [...group.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#project-grid > li')];
+  group.hidden = false;
+
+  group.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest('button');
+    if (!button) return;
+    const filter = button.dataset.filter!;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    cards.forEach((card) => {
+      card.hidden = filter !== '' && !card.dataset.categories!.split('|').includes(filter);
+    });
+    status.textContent = `${status.dataset.label} ${cards.filter((c) => !c.hidden).length}`;
+  });
+</script>

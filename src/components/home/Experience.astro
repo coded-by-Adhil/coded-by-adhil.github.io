@@ -1,9 +1,10 @@
 ---
+import Highlight from '../Highlight.astro';
 import SectionHeading from '../SectionHeading.astro';
 import { site } from '../../lib/content';
 ---
 
-<section id="experience" aria-label={site.ui.experience.heading} class="pt-20 pb-10">
+<section id="experience" data-reveal aria-label={site.ui.experience.heading} class="pt-20 pb-10">
   <SectionHeading {...site.ui.experience} />
   <ol class="border-t border-line">
     {site.experience.map((job) => (
@@ -13,7 +14,7 @@ import { site } from '../../lib/content';
           <h3 class="text-[1.3125rem]">{job.role}</h3>
           <p class="mb-2 font-medium">{job.org}</p>
           <ul class="list-disc pl-5 text-muted marker:text-accent">
-            {job.points.map((point) => <li class="mb-1.5">{point}</li>)}
+            {job.points.map((point) => <li class="mb-1.5"><Highlight text={point} /></li>)}
           </ul>
         </div>
       </li>

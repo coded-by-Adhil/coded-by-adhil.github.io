@@ -9,6 +9,7 @@ const projects = defineCollection({
     company: z.string().optional(),
     period: z.string().optional(),
     summary: z.string(),
+    categories: z.array(z.string()),
     highlights: z.array(z.string()),
     order: z.number(),
   }),

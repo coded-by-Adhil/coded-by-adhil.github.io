@@ -15,6 +15,18 @@ export const site = {
   intro:
     "I'm Adhil, a Full-Stack PHP/Laravel Developer with three years of commercial experience shipping production platforms in e-learning, healthcare, ERP and e-commerce, including an AI-powered English learning app and an LLM-powered tutoring platform. MSc Computer Science (Distinction).",
 
+  // Row under the hero
+  quickFacts: ["Full-Stack PHP/Laravel Developer", "London", "Full right to work in the UK", "Available now"],
+
+  // Repository behind this site (footer link)
+  repo: "https://github.com/coded-by-Adhil/portfolio",
+
+  // Third line of the link-preview image (public/og.png)
+  ogTagline: "150+ institutions · 50–60% faster · AI & Laravel",
+
+  // Filter buttons above the projects. Each project lists its own in `categories`.
+  projectFilters: ["AI", "EdTech", "ERP", "HealthTech", "E-commerce"],
+
   stats: [
     { value: "150+", label: "institutions on a learning platform I helped build" },
     { value: "50–60%", label: "faster load times after a backend refactor" },
@@ -92,8 +104,8 @@ export const site = {
     monogram: "AP",
     skipLink: "Skip to content",
     nav: [
-      { label: "Projects", id: "projects" },
       { label: "Experience", id: "experience" },
+      { label: "Projects", id: "projects" },
       { label: "Skills", id: "skills" },
       { label: "About", id: "about" },
       { label: "Contact", id: "contact" },
@@ -106,10 +118,19 @@ export const site = {
     linkedin: "LinkedIn",
     statsTitle: "In numbers",
     experienceAtTitle: "Experience at",
-    projects: { eyebrow: "01 — Projects", heading: "Projects" },
-    experience: { eyebrow: "02 — Experience", heading: "Where I've worked" },
+    projects: { eyebrow: "02 — Projects", heading: "Projects" },
+    experience: { eyebrow: "01 — Experience", heading: "Where I've worked" },
     skills: { eyebrow: "03 — Skills", heading: "What I work with" },
     about: { eyebrow: "04 — About", heading: "A bit about me" },
     educationTitle: "Education",
+    copyEmail: "Copy email",
+    copied: "Copied ✓",
+    toDarkMode: "Switch to dark mode",
+    toLightMode: "Switch to light mode",
+    filterLabel: "Filter projects",
+    filterAll: "All",
+    filterCount: "Projects shown:",
+    builtWith: "Built with Astro",
+    viewSource: "View source on GitHub",
   },
 };

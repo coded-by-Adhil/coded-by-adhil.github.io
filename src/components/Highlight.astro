@@ -1,0 +1,11 @@
+---
+/** Text with its key numbers (40%, 150+, 50–60%, 3–4) picked out. */
+interface Props {
+  text: string;
+}
+
+// The capture group keeps the numbers, at the odd positions of the result.
+const parts = Astro.props.text.split(/(\d+(?:–\d+)?[%+]|\d+–\d+)/);
+---
+
+{parts.map((part, i) => (i % 2 ? <span class="font-bold text-accent">{part}</span> : part))}

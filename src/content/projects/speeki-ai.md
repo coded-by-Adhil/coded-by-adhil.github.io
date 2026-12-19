@@ -4,6 +4,7 @@ company: Trogon Media
 period: 2023 – 2024
 order: 2
 summary: An AI-powered English learning platform combining AI conversation practice, pronunciation feedback, live classes, exams and assessments.
+categories: [AI, EdTech]
 highlights:
   - "AI chat for conversation practice"
   - "AI pronunciation feedback on words and sentences"

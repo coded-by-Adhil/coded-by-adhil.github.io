@@ -1,0 +1,29 @@
+---
+import { site } from '../lib/content';
+---
+
+<button id="copy-email" type="button" class="filter" data-email={site.email} data-copied={site.ui.copied} hidden>{site.ui.copyEmail}</button>
+<span id="copy-status" class="sr-only" role="status"></span>
+
+<script>
+  const button = document.getElementById('copy-email')!;
+  const status = document.getElementById('copy-status')!;
+  const label = button.textContent!;
+  let timer: number | undefined;
+
+  if (navigator.clipboard) button.hidden = false;
+
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.email!);
+    } catch {
+      return; // Permission refused: the address is still there to select.
+    }
+    button.textContent = status.textContent = button.dataset.copied!;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      button.textContent = label;
+      status.textContent = '';
+    }, 2000);
+  });
+</script>

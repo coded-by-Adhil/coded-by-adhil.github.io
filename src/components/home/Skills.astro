@@ -3,11 +3,11 @@ import SectionHeading from '../SectionHeading.astro';
 import { site } from '../../lib/content';
 ---
 
-<section id="skills" aria-label={site.ui.skills.heading} class="pt-20 pb-10">
+<section id="skills" data-reveal aria-label={site.ui.skills.heading} class="pt-20 pb-10">
   <SectionHeading {...site.ui.skills} />
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {site.skills.map(({ group, items }) => (
-      <div class="card p-6 sm:p-7">
+      <div class="card card-hover p-6 sm:p-7">
         <h3 class="mb-3.5 text-xl">{group}</h3>
         <ul class="flex flex-wrap gap-2">
           {items.map((item) => <li class="chip">{item}</li>)}

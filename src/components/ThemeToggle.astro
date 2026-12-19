@@ -1,0 +1,32 @@
+---
+import { site } from '../lib/content';
+---
+
+<button id="theme-toggle" type="button" class="flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-line text-ink hover:border-ink" data-to-dark={site.ui.toDarkMode} data-to-light={site.ui.toLightMode} hidden>
+  <svg class="theme-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+  <svg class="theme-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle')!;
+  const label = () => {
+    const text = root.dataset.theme === 'dark' ? button.dataset.toLight! : button.dataset.toDark!;
+    button.setAttribute('aria-label', text);
+    button.title = text;
+  };
+  button.hidden = false;
+  label();
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage blocked: the choice lasts for this page view only.
+    }
+    root.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')!.setAttribute('content', next === 'dark' ? '#121212' : '#F6F5F1');
+  });
+</script>
