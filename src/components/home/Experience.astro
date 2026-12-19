@@ -12,7 +12,9 @@ import { site } from '../../lib/content';
         <div class="min-w-0">
           <h3 class="text-[1.3125rem]">{job.role}</h3>
           <p class="mb-2 font-medium">{job.org}</p>
-          <p class="text-muted">{job.summary}</p>
+          <ul class="list-disc pl-5 text-muted marker:text-accent">
+            {job.points.map((point) => <li class="mb-1.5">{point}</li>)}
+          </ul>
         </div>
       </li>
     ))}

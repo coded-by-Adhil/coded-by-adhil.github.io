@@ -2,14 +2,14 @@
 title: AI Tutoring Platform
 company: Coffee AI
 period: May 2025 – Sep 2025
-role: Software Engineer (Contract)
-tags: [AI, Knowledge graph]
 result: 40% faster platform loading
 stack: [Neo4j, LLM, Markdown data pipeline]
-featured: true
 order: 1
 summary: Rebuilt the data layer of an AI tutor as a knowledge graph, so pages loaded faster and the LLM could reason over connected concepts.
-diagram: [Domain data, Neo4j knowledge graph, Structured Markdown, LLM tutor]
+highlights:
+  - "Neo4j knowledge-graph schema with concept dependencies as native relationships"
+  - "Data pipeline converting database records into structured Markdown"
+  - "Graph traversal in place of chains of multi-table joins"
 ---
 
 ## The problem

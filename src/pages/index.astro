@@ -5,17 +5,17 @@ import Contact from '../components/home/Contact.astro';
 import Experience from '../components/home/Experience.astro';
 import ExperienceAt from '../components/home/ExperienceAt.astro';
 import Hero from '../components/home/Hero.astro';
-import SelectedWork from '../components/home/SelectedWork.astro';
-import SkillsAi from '../components/home/SkillsAi.astro';
+import Projects from '../components/home/Projects.astro';
+import Skills from '../components/home/Skills.astro';
 import { site } from '../lib/content';
 ---
 
 <BaseLayout title={`${site.name} – ${site.title}`} description={site.description}>
   <Hero />
   <ExperienceAt />
-  <SelectedWork />
+  <Projects />
   <Experience />
-  <SkillsAi />
+  <Skills />
   <About />
   <Contact />
 </BaseLayout>

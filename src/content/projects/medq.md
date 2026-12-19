@@ -2,13 +2,15 @@
 title: MedQ
 company: Trogon Media
 period: 2023 – 2024
-role: Full-Stack PHP/Laravel Developer
-tags: [HealthTech, Booking]
 result: Two-sided platform for patients and doctors
 stack: [PHP, MySQL, REST APIs]
-featured: true
 order: 4
 summary: A healthcare platform where patients find and book nearby doctors and lab tests and keep their records, with a separate dashboard for doctors.
+highlights:
+  - "Location-based search for nearby doctors and lab tests"
+  - "Booking for appointments, blood tests, ECGs and check-ups"
+  - "Doctor dashboard for approvals, patient reports and fee tracking"
+  - "Voice updates to patient records"
 ---
 
 ## The problem

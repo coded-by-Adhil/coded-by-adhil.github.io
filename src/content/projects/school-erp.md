@@ -2,13 +2,15 @@
 title: School ERP — Albirr Schools & AMMHS
 company: Trogon Media
 period: 2023 – 2024
-role: Full-Stack PHP/Laravel Developer
-tags: [ERP, Education]
 result: Live on Android and iOS for two school groups
 stack: [PHP, MySQL, REST APIs]
-featured: true
 order: 5
 summary: School management systems for Albirr Schools and AMMHS, covering student and staff records, fees, payroll, attendance and the yearly class rollover.
+highlights:
+  - "Student and teacher records with a fee ledger"
+  - "Teacher payroll, attendance and leave approvals"
+  - "Yearly rollover to promote students and onboard admissions"
+  - "Parent communication through the school apps"
 ---
 
 ## The problem

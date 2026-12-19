@@ -1,0 +1,17 @@
+---
+import ProjectCard from '../ProjectCard.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { site } from '../../lib/content';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<section id="projects" aria-label={site.ui.projects.heading} class="pt-24 pb-10">
+  <SectionHeading {...site.ui.projects} />
+  <ul class="grid gap-6 md:grid-cols-2">
+    {projects.map((project) => (
+      <li class="min-w-0"><ProjectCard project={project} /></li>
+    ))}
+  </ul>
+</section>

@@ -1,5 +1,5 @@
 // All home-page text lives here. Edit this file to update the site.
-// Case-study pages live in src/content/projects/*.md
+// Projects live in src/content/projects/*.md
 
 export const site = {
   name: "Adhil P K",
@@ -22,61 +22,60 @@ export const site = {
     { value: "3 yrs", label: "commercial PHP/Laravel experience" },
   ],
 
-  experienceAt: ["Coffee AI", "Trogon Media", "Sparrow Solutions", "University of Hertfordshire"],
+  experienceAt: ["Coffee AI", "Trogon Media", "Sparrow Solutions"],
 
   experience: [
     {
       period: "May 2025 – Sep 2025",
       role: "Software Engineer (Contract)",
       org: "Coffee AI · Remote, UK",
-      summary:
-        "Designed a Neo4j knowledge graph and LLM-ready data pipeline for an AI tutoring platform, cutting loading time by 40%.",
+      points: [
+        "Designed a Neo4j knowledge-graph schema modelling highly interdependent domain concepts as native relationships, avoiding costly multi-table joins and reducing platform loading time by 40%.",
+        "Converted raw database records into structured Markdown that preserved hierarchy, improving the LLM's ability to parse and reason over connected concepts.",
+      ],
     },
     {
       period: "Sep 2023 – Apr 2024",
       role: "Full-Stack PHP/Laravel Developer",
       org: "Trogon Media · Calicut, India",
-      summary:
-        "Core developer on a white-label learning platform for 150+ institutions. Developed Speeki AI (AI English learning) and school ERPs for Albirr Schools and AMMHS. Refactored the backend for 50–60% faster load times, led production support and mentored junior developers.",
+      points: [
+        "Core developer on the company's white-label learning platform, powering branded web portals and Android/iOS apps (via REST APIs) for 150+ schools, professional training providers and exam-coaching institutes.",
+        "Developed Speeki AI, an AI-powered English learning platform combining AI chat, pronunciation practice, live classes, exams and assessments.",
+        "Built school ERP systems for Albirr Schools and AMMHS, live on Android and iOS, covering student records, fees, payroll, attendance, leave approvals and parent communication.",
+        "Refactored a legacy backend and introduced test-driven development, reducing system load time by 50–60% and cutting production defects.",
+        "Owned end-to-end delivery of the company's e-commerce platform, from data model and REST API to deployment.",
+        "Led live production support with stakeholders and customer service teams, handling 3–4 concurrent tickets while mentoring junior developers through code reviews.",
+        "Strengthened security (validation, authentication/authorisation, server hardening) and built CI/CD pipelines, replacing manual releases with repeatable deployments.",
+      ],
     },
     {
       period: "Jan 2021 – Aug 2023",
       role: "Junior Software Engineer",
       org: "Sparrow Solutions · Calicut, India",
-      summary: "Delivered and maintained four full-stack business systems for finance and utility-sector clients.",
+      points: [
+        "Delivered four full-stack business systems for finance and utility-sector clients, from database design to responsive front end.",
+        "Maintained all four systems in production, fixing bugs and improving performance and mobile usability.",
+      ],
     },
   ],
 
-  skills: {
-    strong: ["PHP", "Laravel", "CodeIgniter", "MySQL", "REST APIs", "JavaScript", "Git", "TDD", "Query optimisation", "Auth & authorisation"],
-    proficient: ["React", "Next.js", "Neo4j", "AWS S3", "CI/CD", "LLM integration", "AI-assisted development", "Server hardening", "Agile", "Jira"],
-  },
-
-  aiWorkflow: {
-    heading: "AI speeds me up. I stay responsible for every line.",
-    steps: [
-      { title: "Plan", text: "Break each feature into small tickets in Jira." },
-      { title: "Prompt", text: "Give the AI clear, reviewed instructions for one ticket." },
-      { title: "Review & test", text: "Read every line and test it before committing." },
-      { title: "Ship", text: "Small commits, code review and CI." },
-    ],
-  },
+  skills: [
+    { group: "Backend", items: ["PHP", "Laravel", "CodeIgniter", "RESTful API design", "Authentication & authorisation", "Payment gateway integration", "Zoom API integration", "Scheduled jobs (cron)"] },
+    { group: "Frontend", items: ["JavaScript", "React", "Next.js", "HTML", "CSS", "Responsive design"] },
+    { group: "Databases", items: ["MySQL", "Database design", "Query optimisation", "Neo4j"] },
+    { group: "AI", items: ["LLM integration", "LLM data preparation", "Knowledge graphs", "AI-assisted development"] },
+    { group: "DevOps & Cloud", items: ["Git", "GitHub", "CI/CD pipelines", "AWS S3", "Server hardening"] },
+    { group: "Ways of working", items: ["TDD", "Code review", "Agile", "Jira", "Production support", "Mentoring"] },
+  ],
 
   about: [
     "I like turning messy business processes (fees, bookings, stock, exams) into systems people rely on every day. I've led live production support, mentored junior developers and cut load times by 50–60% through backend refactoring.",
-    "Since finishing my MSc I've been sharpening my Laravel and AI skills, and working in fast-paced customer-facing roles in London, which taught me to stay calm and clear under pressure.",
+    "Since finishing my MSc I've been sharpening my Laravel and AI skills.",
   ],
 
   education: [
     { degree: "MSc Computer Science — Distinction", school: "University of Hertfordshire", years: "2024–2025" },
     { degree: "BSc Computer Science", school: "Mangalore University", years: "2016–2019" },
-  ],
-
-  // Small cards under "More projects" (no detail page)
-  moreProjects: [
-    { title: "Warehouse Inventory ERP", text: "Stock quantity and value with sold vs unsold reporting." },
-    { title: "Finance Management", text: "Clients, employees, payments and accounts." },
-    { title: "Water Testing System", text: "Customer accounts, staff assignments and automated reports." },
   ],
 
   contact: {
@@ -86,17 +85,18 @@ export const site = {
 
   // Meta description for the home page (search results and link previews)
   description:
-    "Adhil P K, Full-Stack PHP/Laravel Developer in London. Case studies in e-learning, healthcare, ERP, e-commerce and AI.",
+    "Adhil P K, Full-Stack PHP/Laravel Developer in London. Projects in e-learning, healthcare, ERP, e-commerce and AI.",
 
   // Headings, buttons and labels
   ui: {
     monogram: "AP",
     skipLink: "Skip to content",
     nav: [
-      { label: "Work", id: "work" },
+      { label: "Projects", id: "projects" },
       { label: "Experience", id: "experience" },
       { label: "Skills", id: "skills" },
       { label: "About", id: "about" },
+      { label: "Contact", id: "contact" },
     ],
     downloadCv: "Download CV",
     seeWork: "See my work",
@@ -106,18 +106,10 @@ export const site = {
     linkedin: "LinkedIn",
     statsTitle: "In numbers",
     experienceAtTitle: "Experience at",
-    work: { eyebrow: "01 — Selected work", heading: "Case studies", lead: "Each one shows the problem, what I built and what changed." },
+    projects: { eyebrow: "01 — Projects", heading: "Projects" },
     experience: { eyebrow: "02 — Experience", heading: "Where I've worked" },
-    skills: { eyebrow: "03 — Skills", heading: "What I work with", strong: "Strong", proficient: "Proficient" },
-    ai: { eyebrow: "04 — How I use AI" },
-    about: { eyebrow: "05 — About", heading: "A bit about me" },
+    skills: { eyebrow: "03 — Skills", heading: "What I work with" },
+    about: { eyebrow: "04 — About", heading: "A bit about me" },
     educationTitle: "Education",
-    moreProjects: "More projects",
-    diagramTitle: "How it fits together",
-    readCaseStudy: "Read case study",
-    backToWork: "Back to Work",
-    nextProject: "Next project",
-    facts: { role: "Role", company: "Company", period: "Period", stack: "Stack" },
-    result: "Result",
   },
 };

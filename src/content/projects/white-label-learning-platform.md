@@ -2,14 +2,15 @@
 title: White-Label Learning Platform
 company: Trogon Media
 period: 2023 – 2024
-role: Full-Stack PHP/Laravel Developer
-tags: [EdTech, LMS]
 result: Used by 150+ institutions
 stack: [PHP, Laravel, MySQL, REST APIs, Zoom API, Payment gateway]
-featured: true
 order: 3
 summary: Core developer on a learning platform powering branded web portals and mobile apps for 150+ schools, training providers and exam-coaching institutes.
-diagram: [Institution admin, Courses & batches, Live classes · Exams · Payments, Branded web + Android/iOS apps]
+highlights:
+  - "Database design for courses, exams, student batches and attendance"
+  - "Batch-based access control for each student group"
+  - "Payment gateway, with cron jobs that resolve failed payments"
+  - "REST APIs for the web portals and Android/iOS apps"
 ---
 
 ## The problem

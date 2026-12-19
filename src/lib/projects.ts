@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import { withoutUnfilled } from './fill-in';
 
-/** All case studies, sorted by `order`, with unfilled placeholders removed. */
+/** All projects, sorted by `order`, with unfilled placeholders removed. */
 export async function getProjects() {
   const entries = await getCollection('projects');
   return entries
