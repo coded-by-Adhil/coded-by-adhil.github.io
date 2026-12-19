@@ -1,0 +1,35 @@
+---
+import Arrow from '../Arrow.astro';
+import { site } from '../../lib/content';
+import { url } from '../../lib/url';
+---
+
+<section aria-labelledby="hero-title" class="flex flex-col gap-12 pt-10 pb-14 md:pt-22 lg:flex-row lg:items-center">
+  <div class="min-w-0 lg:flex-1">
+    <p class="inline-flex items-center gap-2 rounded-full bg-badge px-3.5 py-1.5 text-sm font-medium text-badge-ink">
+      <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-badge-dot"></span>{site.status}
+    </p>
+    <h1 id="hero-title" class="mt-5.5 mb-5 text-[clamp(2.25rem,1.35rem+3.8vw,3.75rem)] leading-[1.05] tracking-[-0.02em]">{site.headline}</h1>
+    <p class="mb-8 max-w-[640px] text-[1.1875rem] text-muted">{site.intro}</p>
+    <div class="flex flex-wrap gap-3">
+      <a href={url('#work')} class="btn btn-solid">{site.ui.seeWork} <Arrow /></a>
+      <a href={url(site.cvPath)} class="btn btn-outline">{site.ui.downloadCv}</a>
+    </div>
+    <ul class="mt-6 flex flex-wrap gap-x-5 text-[15px]">
+      <li><a href={site.github} class="inline-flex min-h-8 items-center">{site.ui.github}<span aria-hidden="true">&nbsp;↗</span></a></li>
+      <li><a href={site.linkedin} class="inline-flex min-h-8 items-center">{site.ui.linkedin}<span aria-hidden="true">&nbsp;↗</span></a></li>
+      <li><a href={`mailto:${site.email}`} class="inline-flex min-h-8 items-center break-all">{site.email}</a></li>
+    </ul>
+  </div>
+  <div class="card p-7 lg:w-85 lg:shrink-0">
+    <h2 class="eyebrow mb-4.5 !font-mono !font-medium">{site.ui.statsTitle}</h2>
+    <dl class="grid grid-cols-2 gap-6">
+      {site.stats.map((stat) => (
+        <div class="flex flex-col">
+          <dt class="order-last mt-2 text-sm leading-snug text-muted">{stat.label}</dt>
+          <dd class="font-heading text-[clamp(1.75rem,8vw,2.375rem)] leading-none font-bold lg:text-[2.25rem]">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { site } from '../../lib/content';
+---
+
+<section id="experience" aria-label={site.ui.experience.heading} class="pt-20 pb-10">
+  <SectionHeading {...site.ui.experience} />
+  <ol class="border-t border-line">
+    {site.experience.map((job) => (
+      <li class="flex flex-col gap-2 border-b border-line py-6.5 md:flex-row md:gap-10">
+        <p class="pt-1 font-mono text-[13.5px] font-medium text-muted md:w-50 md:shrink-0">{job.period}</p>
+        <div class="min-w-0">
+          <h3 class="text-[1.3125rem]">{job.role}</h3>
+          <p class="mb-2 font-medium">{job.org}</p>
+          <p class="text-muted">{job.summary}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

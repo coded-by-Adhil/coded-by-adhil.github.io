@@ -1,0 +1,28 @@
+---
+import { site } from '../lib/content';
+
+interface Props {
+  steps: string[];
+  class?: string;
+}
+
+const { steps, class: className } = Astro.props;
+
+const nodeStyle = (i: number) => {
+  if (i === steps.length - 1) return 'border-ink bg-ink text-white';
+  if (i === 1) return 'border-accent bg-accent-soft';
+  return 'border-ink bg-card';
+};
+---
+
+<figure class:list={['flex flex-col justify-center rounded-xl p-6', className]}>
+  <figcaption class="eyebrow mb-4 !text-muted">{site.ui.diagramTitle}</figcaption>
+  <ol class="flex flex-col gap-2.5">
+    {steps.map((step, i) => (
+      <li class="flex flex-col gap-2.5 text-center">
+        {i > 0 && <span aria-hidden="true" class="leading-none">↓</span>}
+        <span class:list={['rounded-[10px] border-[1.5px] px-3 py-2.5 font-mono text-[12.5px] font-medium', nodeStyle(i)]}>{step}</span>
+      </li>
+    ))}
+  </ol>
+</figure>

@@ -1,0 +1,10 @@
+---
+import { site } from '../../lib/content';
+---
+
+<section aria-labelledby="experience-at" class="flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-line py-5.5 font-heading text-[17px] font-medium">
+  <h2 id="experience-at" class="eyebrow !font-mono !font-medium !text-muted">{site.ui.experienceAtTitle}</h2>
+  <ul class="contents">
+    {site.experienceAt.map((name) => <li>{name}</li>)}
+  </ul>
+</section>

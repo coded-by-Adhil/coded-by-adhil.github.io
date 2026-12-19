@@ -1,0 +1,44 @@
+---
+import ProjectCard from '../ProjectCard.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { site } from '../../lib/content';
+import { getProjects } from '../../lib/projects';
+import { projectUrl } from '../../lib/url';
+
+const projects = await getProjects();
+const [lead, ...featured] = projects.filter((p) => p.data.featured);
+const more = [
+  ...projects
+    .filter((p) => !p.data.featured)
+    .map((p) => ({ title: p.data.title, text: p.data.summary, href: projectUrl(p.id) })),
+  ...site.moreProjects.map((p) => ({ ...p, href: undefined })),
+];
+---
+
+<section id="work" aria-label={site.ui.work.heading} class="pt-24 pb-10">
+  <SectionHeading {...site.ui.work} />
+
+  {lead && <div class="mb-6"><ProjectCard project={lead} wide /></div>}
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {featured.map((project) => <ProjectCard project={project} />)}
+  </div>
+
+  {more.length > 0 && (
+    <h3 class="mt-14 mb-4.5 text-[1.375rem]">{site.ui.moreProjects}</h3>
+    <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-4">
+      {more.map((item) => (
+        <li class:list={['card relative p-5', item.href && 'hover:border-accent']}>
+          <h4 class="mb-1.5 font-semibold">
+            {item.href ? (
+              <a href={item.href} class="after:absolute after:inset-0 after:rounded-2xl">{item.title}</a>
+            ) : (
+              item.title
+            )}
+          </h4>
+          <p class="text-sm leading-normal text-muted">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>

@@ -1,8 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import About from '../components/home/About.astro';
+import Contact from '../components/home/Contact.astro';
+import Experience from '../components/home/Experience.astro';
+import ExperienceAt from '../components/home/ExperienceAt.astro';
+import Hero from '../components/home/Hero.astro';
+import SelectedWork from '../components/home/SelectedWork.astro';
+import SkillsAi from '../components/home/SkillsAi.astro';
 import { site } from '../lib/content';
 ---
 
 <BaseLayout title={`${site.name} – ${site.title}`} description={site.description}>
-  <h1 class="py-20 text-4xl">{site.headline}</h1>
+  <Hero />
+  <ExperienceAt />
+  <SelectedWork />
+  <Experience />
+  <SkillsAi />
+  <About />
+  <Contact />
 </BaseLayout>
