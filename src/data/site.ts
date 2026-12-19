@@ -1,0 +1,86 @@
+// All home-page text lives here. Edit this file to update the site.
+// Case-study pages live in src/content/projects/*.md
+
+export const site = {
+  name: "Adhil P K",
+  title: "Full-Stack PHP/Laravel Developer",
+  location: "Kingston upon Thames, London",
+  status: "Open to work · London · Full right to work in the UK",
+  email: "Adhilpk9846@gmail.com",
+  github: "https://github.com/coded-by-Adhil",
+  linkedin: "https://linkedin.com/in/adhil-pk-3230a0274",
+  cvPath: "Adhil_PK_CV.pdf", // file in /public
+
+  headline: "Laravel developer who builds reliable systems — and the AI features on top of them.",
+  intro:
+    "I'm Adhil, a Full-Stack PHP/Laravel Developer with three years of commercial experience shipping production platforms in e-learning, healthcare, ERP and e-commerce, including an AI-powered English learning app and an LLM-powered tutoring platform. MSc Computer Science (Distinction).",
+
+  stats: [
+    { value: "150+", label: "institutions on a learning platform I helped build" },
+    { value: "50–60%", label: "faster load times after a backend refactor" },
+    { value: "40%", label: "faster loading on an AI tutoring platform" },
+    { value: "3 yrs", label: "commercial PHP/Laravel experience" },
+  ],
+
+  experienceAt: ["Coffee AI", "Trogon Media", "Sparrow Solutions", "University of Hertfordshire"],
+
+  experience: [
+    {
+      period: "May 2025 – Sep 2025",
+      role: "Software Engineer (Contract)",
+      org: "Coffee AI · Remote, UK",
+      summary:
+        "Designed a Neo4j knowledge graph and LLM-ready data pipeline for an AI tutoring platform, cutting loading time by 40%.",
+    },
+    {
+      period: "Sep 2023 – Apr 2024",
+      role: "Full-Stack PHP/Laravel Developer",
+      org: "Trogon Media · Calicut, India",
+      summary:
+        "Core developer on a white-label learning platform for 150+ institutions. Developed Speeki AI (AI English learning) and school ERPs for Albirr Schools and AMMHS. Refactored the backend for 50–60% faster load times, led production support and mentored junior developers.",
+    },
+    {
+      period: "Jan 2021 – Aug 2023",
+      role: "Junior Software Engineer",
+      org: "Sparrow Solutions · Calicut, India",
+      summary: "Delivered and maintained four full-stack business systems for finance and utility-sector clients.",
+    },
+  ],
+
+  skills: {
+    strong: ["PHP", "Laravel", "CodeIgniter", "MySQL", "REST APIs", "JavaScript", "Git", "TDD", "Query optimisation", "Auth & authorisation"],
+    proficient: ["React", "Next.js", "Neo4j", "AWS S3", "CI/CD", "LLM integration", "AI-assisted development", "Server hardening", "Agile", "Jira"],
+  },
+
+  aiWorkflow: {
+    heading: "AI speeds me up. I stay responsible for every line.",
+    steps: [
+      { title: "Plan", text: "Break each feature into small tickets in Jira." },
+      { title: "Prompt", text: "Give the AI clear, reviewed instructions for one ticket." },
+      { title: "Review & test", text: "Read every line and test it before committing." },
+      { title: "Ship", text: "Small commits, code review and CI." },
+    ],
+  },
+
+  about: [
+    "I like turning messy business processes (fees, bookings, stock, exams) into systems people rely on every day. I've led live production support, mentored junior developers and cut load times by 50–60% through backend refactoring.",
+    "Since finishing my MSc I've been sharpening my Laravel and AI skills, and working in fast-paced customer-facing roles in London, which taught me to stay calm and clear under pressure.",
+  ],
+
+  education: [
+    { degree: "MSc Computer Science — Distinction", school: "University of Hertfordshire", years: "2024–2025" },
+    { degree: "BSc Computer Science", school: "Mangalore University", years: "2016–2019" },
+  ],
+
+  // Small cards under "More projects" (no detail page)
+  moreProjects: [
+    { title: "Warehouse Inventory ERP", text: "Stock quantity and value with sold vs unsold reporting." },
+    { title: "Finance Management", text: "Clients, employees, payments and accounts." },
+    { title: "Water Testing System", text: "Customer accounts, staff assignments and automated reports." },
+  ],
+
+  contact: {
+    heading: "Hiring a Laravel developer in London?",
+    text: "I'm available for full-time roles. Email is the fastest way to reach me.",
+  },
+};

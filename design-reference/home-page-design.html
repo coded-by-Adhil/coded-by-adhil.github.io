@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adhil P K – Portfolio home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#1D4ED8;margin:0}
+.h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;line-height:1.1;margin:8px 0 8px;color:#121212}
+.chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:5px 10px;border-radius:999px;background:#ECEAE3;color:#2A2A2A}
+.card{background:#FFFFFF;border:1px solid #E3E1DA;border-radius:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;background:#121212;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:#1D4ED8;color:#FFFFFF}
+.btn2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid #121212;color:#121212;text-decoration:none;font-weight:600;font-size:15px}
+.btn2:hover{background:#121212;color:#FFFFFF}
+.muted{color:#55534E}
+.node{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:10px 12px;border-radius:10px;border:1.5px solid #121212;background:#FFFFFF;text-align:center}
+</style>
+</helmet>
+<div style="font-family:'Inter',sans-serif;color:#121212;font-size:16px;line-height:1.6">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:5;background:rgba(246,245,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid #E3E1DA">
+<nav aria-label="Main" style="max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#121212">
+<span style="width:36px;height:36px;border-radius:9px;background:#121212;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px">AP</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px">Adhil P K</span></a>
+<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:15px;font-weight:500">
+<a href="#work" style="color:#121212;text-decoration:none">Work</a>
+<a href="#experience" style="color:#121212;text-decoration:none">Experience</a>
+<a href="#skills" style="color:#121212;text-decoration:none">Skills</a>
+<a href="#about" style="color:#121212;text-decoration:none">About</a>
+<a href="#contact" class="btn" style="min-height:44px;padding:0 18px">Download CV</a>
+</div>
+</nav>
+</header>
+
+<main id="top" style="max-width:1160px;margin:0 auto;padding:0 24px">
+
+<!-- HERO -->
+<section aria-label="Introduction" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:88px 0 56px">
+<div style="flex:999 1 560px;min-width:0">
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;background:#E3F3E8;color:#14532D"><span style="width:8px;height:8px;border-radius:50%;background:#16A34A"></span>Open to work · London · Full right to work in the UK</span>
+<h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:60px;line-height:1.04;letter-spacing:-.02em;margin:22px 0 20px">Laravel developer who builds reliable systems — and the AI features on top of them.</h1>
+<p class="muted" style="font-size:19px;margin:0 0 32px;max-width:640px">I'm Adhil, a Full-Stack PHP/Laravel Developer with three years of commercial experience shipping production platforms in education, healthcare, e-commerce and ERP, plus recent work on an LLM-powered tutoring platform. MSc Computer Science (Distinction).</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#work" class="btn">See my work <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#contact" class="btn2">Download CV</a>
+</div>
+<p style="margin:24px 0 0;font-size:15px;display:flex;gap:20px;flex-wrap:wrap"><a href="https://github.com/coded-by-Adhil">GitHub ↗</a><a href="https://linkedin.com/in/adhil-pk-3230a0274">LinkedIn ↗</a><a href="mailto:Adhilpk9846@gmail.com">Adhilpk9846@gmail.com</a></p>
+</div>
+<div class="card" style="flex:1 1 320px;padding:28px">
+<p class="eyebrow" style="margin-bottom:18px">In numbers</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;line-height:1">{{s.n}}</div><div class="muted" style="font-size:14px;line-height:1.4;margin-top:8px">{{s.l}}</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding:22px 0;border-top:1px solid #E3E1DA;border-bottom:1px solid #E3E1DA;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:17px">
+<span class="eyebrow" style="color:#55534E">Experience at</span><span>Coffee AI</span><span>Trogon Media</span><span>Sparrow Solutions</span><span>University of Hertfordshire</span>
+</div>
+
+<!-- WORK -->
+<section id="work" style="padding:96px 0 40px">
+<p class="eyebrow">01 — Selected work</p>
+<h2 class="h2">Case studies</h2>
+<p class="muted" style="margin:0 0 40px;font-size:18px">Each one shows the problem, what I built and what changed.</p>
+
+<article class="card" style="padding:36px;display:flex;flex-wrap:wrap;gap:40px;margin-bottom:24px">
+<div style="flex:999 1 480px;min-width:0">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="chip" style="background:#E4EBFD;color:#1E3A8A">AI · Knowledge graph</span><span class="chip">Coffee AI · 2025</span></div>
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:30px;margin:0 0 10px">AI Tutoring Platform</h3>
+<p class="muted" style="margin:0 0 16px">Learning concepts depended heavily on each other. Relational joins made the platform slow and hard for the LLM to reason over.</p>
+<ul style="margin:0 0 20px;padding-left:20px"><li>Modelled concepts as a Neo4j knowledge graph instead of multi-table joins.</li><li>Converted database records into structured Markdown the LLM could parse reliably.</li></ul>
+<p style="margin:0 0 20px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#1D4ED8">40% faster platform loading</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">Neo4j</span><span class="chip">LLM</span><span class="chip">Data pipeline</span><a href="#" style="margin-left:auto;font-weight:600">Read case study →</a></div>
+</div>
+<div style="flex:1 1 300px;background:#F6F5F1;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;justify-content:center">
+<p class="eyebrow" style="color:#55534E;margin-bottom:6px">How it fits together</p>
+<div class="node">Domain data</div><div aria-hidden="true" style="text-align:center;line-height:1">↓</div>
+<div class="node" style="background:#E4EBFD;border-color:#1D4ED8">Neo4j knowledge graph</div><div aria-hidden="true" style="text-align:center;line-height:1">↓</div>
+<div class="node">Structured Markdown</div><div aria-hidden="true" style="text-align:center;line-height:1">↓</div>
+<div class="node" style="background:#121212;color:#FFFFFF">LLM tutor</div>
+</div>
+</article>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<article class="card" style="flex:1 1 420px;padding:32px;display:flex;flex-direction:column">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="chip" style="background:#E4EBFD;color:#1E3A8A">EdTech · LMS</span><span class="chip">Trogon Media</span></div>
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0 0 10px">Online Learning Platform</h3>
+<p class="muted" style="margin:0 0 14px">Schools (Grade 10 to degree) and coaching institutes (CA, JEE) needed one platform for courses, live classes, exams and fees.</p>
+<ul style="margin:0 0 18px;padding-left:20px"><li>Database for courses, lessons, exams, batches and attendance.</li><li>Batch-based access, Zoom live classes and a payment gateway.</li><li>Cron jobs that detect and resolve failed payments.</li></ul>
+<p style="margin:auto 0 18px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#1D4ED8">Used by 150+ institutions</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Zoom API</span><a href="#" style="margin-left:auto;font-weight:600">Read case study →</a></div>
+</article>
+<article class="card" style="flex:1 1 420px;padding:32px;display:flex;flex-direction:column">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="chip" style="background:#E4EBFD;color:#1E3A8A">HealthTech</span><span class="chip">Booking platform</span></div>
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0 0 10px">MedQ</h3>
+<p class="muted" style="margin:0 0 14px">Patients needed one place to find nearby doctors and lab tests, book them and keep their medical records.</p>
+<ul style="margin:0 0 18px;padding-left:20px"><li>Separate patient and doctor dashboards.</li><li>Location-based search for doctors, blood tests and ECGs.</li><li>Fee tracking and voice-based updates for doctors.</li></ul>
+<p style="margin:auto 0 18px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#1D4ED8">[Add a result, e.g. bookings per month]</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">PHP</span><span class="chip">MySQL</span><a href="#" style="margin-left:auto;font-weight:600">Read case study →</a></div>
+</article>
+</div>
+
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:56px 0 18px">More projects</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+<sc-for list="{{more}}" as="p" hint-placeholder-count="5">
+<div class="card" style="padding:20px"><div style="font-weight:600;margin-bottom:6px">{{p.t}}</div><div class="muted" style="font-size:14px;line-height:1.5">{{p.d}}</div></div>
+</sc-for>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="padding:80px 0 40px">
+<p class="eyebrow">02 — Experience</p>
+<h2 class="h2" style="margin-bottom:32px">Where I've worked</h2>
+<div style="display:flex;flex-direction:column;gap:0;border-top:1px solid #E3E1DA">
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
+<div style="display:flex;flex-wrap:wrap;gap:8px 40px;padding:26px 0;border-bottom:1px solid #E3E1DA">
+<div style="flex:1 1 200px;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#55534E;padding-top:4px">{{j.when}}</div>
+<div style="flex:999 1 520px;min-width:0"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px">{{j.role}}</div><div style="font-weight:500;margin-bottom:8px">{{j.org}}</div><div class="muted">{{j.what}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- SKILLS + AI WORKFLOW -->
+<section id="skills" style="padding:80px 0 40px;display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 460px;min-width:0">
+<p class="eyebrow">03 — Skills</p>
+<h2 class="h2" style="margin-bottom:24px">What I work with</h2>
+<p style="font-weight:600;margin:0 0 10px">Strong</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px"><sc-for list="{{strong}}" as="k" hint-placeholder-count="8"><span class="chip" style="background:#121212;color:#FFFFFF">{{k}}</span></sc-for></div>
+<p style="font-weight:600;margin:0 0 10px">Proficient</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{prof}}" as="k" hint-placeholder-count="8"><span class="chip">{{k}}</span></sc-for></div>
+</div>
+<div class="card" style="flex:1 1 420px;padding:32px;background:#121212;border-color:#121212;color:#FFFFFF">
+<p class="eyebrow" style="color:#93B4FF">04 — How I use AI</p>
+<h2 style="font-family:'Space Grotesk',sans-serif;font-size:30px;line-height:1.15;margin:8px 0 22px">AI speeds me up. I stay responsible for every line.</h2>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<li style="display:flex;gap:14px"><span style="flex:none;width:30px;height:30px;border-radius:8px;background:#1D4ED8;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px">{{st.n}}</span><div><div style="font-weight:600">{{st.t}}</div><div style="color:#C9C7C0;font-size:15px">{{st.d}}</div></div></li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- ABOUT + EDUCATION -->
+<section id="about" style="padding:80px 0 40px;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:999 1 520px;min-width:0">
+<p class="eyebrow">05 — About</p>
+<h2 class="h2" style="margin-bottom:16px">A bit about me</h2>
+<p style="font-size:18px;margin:0 0 14px">I like turning messy business processes (fees, bookings, stock, exams) into systems people can rely on every day. I've led live production support, mentored junior developers and cut load times by 50–60% through backend refactoring.</p>
+<p class="muted" style="font-size:18px;margin:0">Since finishing my MSc I've been sharpening my Laravel and AI skills, and working in fast-paced customer-facing roles in London, which taught me to stay calm and clear under pressure.</p>
+</div>
+<div class="card" style="flex:1 1 320px;padding:28px">
+<p class="eyebrow" style="margin-bottom:16px">Education</p>
+<div style="font-weight:600">MSc Computer Science — Distinction</div><div class="muted" style="font-size:15px;margin-bottom:18px">University of Hertfordshire · 2024–2025</div>
+<div style="font-weight:600">BSc Computer Science</div><div class="muted" style="font-size:15px">Mangalore University · 2016–2019</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="margin:80px 0 0;padding:64px 48px;border-radius:24px;background:#1D4ED8;color:#FFFFFF;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<div style="flex:999 1 480px;min-width:0">
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.08;margin:0 0 12px">Hiring a Laravel developer in London?</h2>
+<p style="font-size:18px;margin:0;color:#E4EBFD">I'm available for full-time roles. Email is the fastest way to reach me.</p>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="mailto:Adhilpk9846@gmail.com" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:#FFFFFF;color:#121212;text-decoration:none;font-weight:600">Email me</a>
+<a href="#" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid #FFFFFF;color:#FFFFFF;text-decoration:none;font-weight:600">Download CV</a>
+</div>
+</section>
+</main>
+
+<footer style="max-width:1160px;margin:0 auto;padding:36px 24px 48px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px" class="muted">
+<span>© 2026 Adhil P K · Kingston upon Thames, London</span>
+<span style="display:flex;gap:20px"><a href="https://github.com/coded-by-Adhil">GitHub</a><a href="https://linkedin.com/in/adhil-pk-3230a0274">LinkedIn</a><a href="mailto:Adhilpk9846@gmail.com">Email</a></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+stats: [
+{ n: '150+', l: 'institutions on a learning platform I helped build' },
+{ n: '50–60%', l: 'faster load times after a backend refactor' },
+{ n: '40%', l: 'faster loading on an AI tutoring platform' },
+{ n: '3 yrs', l: 'commercial PHP/Laravel experience' }
+],
+more: [
+{ t: 'High-Traffic E-commerce', d: 'Checkout API with safeguards against duplicate or failed orders.' },
+{ t: 'School ERP', d: 'Students, staff, payroll, fees, attendance and leave approvals.' },
+{ t: 'Warehouse Inventory ERP', d: 'Stock quantity and value with sold vs unsold reporting.' },
+{ t: 'Finance Management', d: 'Clients, employees, payments and accounts.' },
+{ t: 'Water Testing System', d: 'Customer accounts, staff assignments and automated reports.' }
+],
+jobs: [
+{ when: 'May 2025 – Sep 2025', role: 'Software Engineer (Contract)', org: 'Coffee AI · Remote, UK', what: 'Designed a Neo4j knowledge graph and LLM-ready data pipeline for an AI tutoring platform, cutting loading time by 40%.' },
+{ when: 'Sep 2023 – Apr 2024', role: 'Full-Stack PHP/Laravel Developer', org: 'Trogon Media · Calicut, India', what: 'Core developer on an online learning platform used by 150+ institutions. Refactored the backend for 50–60% faster load times, owned the e-commerce platform, led production support and mentored junior developers.' },
+{ when: 'Jan 2021 – Aug 2023', role: 'Junior Software Engineer', org: 'Sparrow Solutions · Calicut, India', what: 'Delivered and maintained four full-stack business systems for finance and utility-sector clients.' }
+],
+strong: ['PHP', 'Laravel', 'CodeIgniter', 'MySQL', 'REST APIs', 'JavaScript', 'Git', 'TDD', 'Query optimisation', 'Auth & authorisation'],
+prof: ['React', 'Next.js', 'Neo4j', 'AWS S3', 'CI/CD', 'LLM integration', 'AI-assisted development', 'Server hardening', 'Agile', 'Jira'],
+steps: [
+{ n: '1', t: 'Plan', d: 'Break each feature into small tickets in Jira.' },
+{ n: '2', t: 'Prompt', d: 'Give the AI clear, reviewed instructions for one ticket.' },
+{ n: '3', t: 'Review & test', d: 'Read every line and test it before committing.' },
+{ n: '4', t: 'Ship', d: 'Small commits, code review and CI.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
