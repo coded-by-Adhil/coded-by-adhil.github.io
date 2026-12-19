@@ -1,3 +1,8 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/content';
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Adhil P K</title></head><body></body></html>
+
+<BaseLayout title={`${site.name} – ${site.title}`} description={site.description}>
+  <h1 class="py-20 text-4xl">{site.headline}</h1>
+</BaseLayout>

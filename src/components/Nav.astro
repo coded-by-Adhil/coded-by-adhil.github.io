@@ -1,0 +1,21 @@
+---
+import { site } from '../lib/content';
+import { url } from '../lib/url';
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-bg/95 backdrop-blur-sm">
+  <nav aria-label="Main" class="container-page flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 md:py-3.5">
+    <a href={url()} class="flex min-h-11 items-center gap-2.5 text-ink no-underline hover:text-ink">
+      <span aria-hidden="true" class="flex size-9 items-center justify-center rounded-[9px] bg-ink font-mono text-[13px] text-white">{site.ui.monogram}</span>
+      <span class="font-heading text-lg font-bold">{site.name}</span>
+    </a>
+    <ul class="order-last flex w-full justify-between text-[15px] font-medium md:order-none md:ml-auto md:w-auto md:gap-[22px]">
+      {site.ui.nav.map((item) => (
+        <li>
+          <a href={url(`#${item.id}`)} class="inline-flex min-h-9 items-center text-ink no-underline hover:text-accent">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <a href={url(site.cvPath)} class="btn btn-solid !min-h-11 !px-[18px] md:ml-1.5">{site.ui.downloadCv}</a>
+  </nav>
+</header>

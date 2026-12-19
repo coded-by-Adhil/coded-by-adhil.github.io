@@ -83,4 +83,41 @@ export const site = {
     heading: "Hiring a Laravel developer in London?",
     text: "I'm available for full-time roles. Email is the fastest way to reach me.",
   },
+
+  // Meta description for the home page (search results and link previews)
+  description:
+    "Adhil P K, Full-Stack PHP/Laravel Developer in London. Case studies in e-learning, healthcare, ERP, e-commerce and AI.",
+
+  // Headings, buttons and labels
+  ui: {
+    monogram: "AP",
+    skipLink: "Skip to content",
+    nav: [
+      { label: "Work", id: "work" },
+      { label: "Experience", id: "experience" },
+      { label: "Skills", id: "skills" },
+      { label: "About", id: "about" },
+    ],
+    downloadCv: "Download CV",
+    seeWork: "See my work",
+    emailMe: "Email me",
+    email: "Email",
+    github: "GitHub",
+    linkedin: "LinkedIn",
+    statsTitle: "In numbers",
+    experienceAtTitle: "Experience at",
+    work: { eyebrow: "01 — Selected work", heading: "Case studies", lead: "Each one shows the problem, what I built and what changed." },
+    experience: { eyebrow: "02 — Experience", heading: "Where I've worked" },
+    skills: { eyebrow: "03 — Skills", heading: "What I work with", strong: "Strong", proficient: "Proficient" },
+    ai: { eyebrow: "04 — How I use AI" },
+    about: { eyebrow: "05 — About", heading: "A bit about me" },
+    educationTitle: "Education",
+    moreProjects: "More projects",
+    diagramTitle: "How it fits together",
+    readCaseStudy: "Read case study",
+    backToWork: "Back to Work",
+    nextProject: "Next project",
+    facts: { role: "Role", company: "Company", period: "Period", stack: "Stack" },
+    result: "Result",
+  },
 };
