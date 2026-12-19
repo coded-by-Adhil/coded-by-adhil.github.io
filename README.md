@@ -41,8 +41,6 @@ highlights:
   - "What you built"
   - "Another thing you built"
   - "A third"
-result: The one-line outcome # optional
-stack: [PHP, Laravel, MySQL]
 order: 10
 ---
 ```

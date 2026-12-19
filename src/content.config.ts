@@ -10,8 +10,6 @@ const projects = defineCollection({
     period: z.string().optional(),
     summary: z.string(),
     highlights: z.array(z.string()),
-    result: z.string().optional(),
-    stack: z.array(z.string()),
     order: z.number(),
   }),
 });

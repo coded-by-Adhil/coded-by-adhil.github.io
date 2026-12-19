@@ -2,8 +2,6 @@
 title: White-Label Learning Platform
 company: Trogon Media
 period: 2023 – 2024
-result: Used by 150+ institutions
-stack: [PHP, Laravel, MySQL, REST APIs, Zoom API, Payment gateway]
 order: 3
 summary: Core developer on a learning platform powering branded web portals and mobile apps for 150+ schools, training providers and exam-coaching institutes.
 highlights:

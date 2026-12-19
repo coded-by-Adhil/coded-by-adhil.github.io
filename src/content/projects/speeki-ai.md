@@ -2,8 +2,6 @@
 title: Speeki AI
 company: Trogon Media
 period: 2023 – 2024
-result: AI-powered English learning on web, Android and iOS
-stack: [PHP, Laravel, MySQL, REST APIs]
 order: 2
 summary: An AI-powered English learning platform combining AI conversation practice, pronunciation feedback, live classes, exams and assessments.
 highlights:

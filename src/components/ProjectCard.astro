@@ -5,7 +5,7 @@ interface Props {
   project: Project;
 }
 
-const { title, company, period, summary, highlights, result, stack } = Astro.props.project.data;
+const { title, company, period, summary, highlights } = Astro.props.project.data;
 const when = [company, period].filter(Boolean).join(' · ');
 ---
 
@@ -13,13 +13,7 @@ const when = [company, period].filter(Boolean).join(' · ');
   {when && <p class="chip chip-accent mb-3.5 self-start">{when}</p>}
   <h3 class="mb-2.5 text-[1.625rem] leading-tight">{title}</h3>
   <p class="mb-4 text-muted">{summary}</p>
-  <ul class="mb-5 list-disc pl-5 text-[15px] marker:text-accent">
+  <ul class="list-disc pl-5 text-[15px] marker:text-accent">
     {highlights.map((item) => <li class="mb-1.5">{item}</li>)}
   </ul>
-  <div class="mt-auto">
-    {result && <p class="mb-4 font-heading text-xl font-bold text-accent">{result}</p>}
-    <ul class="flex flex-wrap gap-2">
-      {stack.map((item) => <li class="chip">{item}</li>)}
-    </ul>
-  </div>
 </article>

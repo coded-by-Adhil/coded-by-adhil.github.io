@@ -2,8 +2,6 @@
 title: MedQ
 company: Trogon Media
 period: 2023 – 2024
-result: Two-sided platform for patients and doctors
-stack: [PHP, MySQL, REST APIs]
 order: 4
 summary: A healthcare platform where patients find and book nearby doctors and lab tests and keep their records, with a separate dashboard for doctors.
 highlights:

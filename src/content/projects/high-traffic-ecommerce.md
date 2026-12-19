@@ -2,8 +2,6 @@
 title: High-Traffic E-commerce Platform
 company: Trogon Media
 period: 2023 – 2024
-result: Safe checkout under peak traffic
-stack: [Laravel, MySQL, REST APIs, AWS S3, CI/CD]
 order: 6
 summary: Owned end-to-end delivery of an e-commerce platform, with checkout safeguards against duplicate or failed orders.
 highlights:

@@ -2,8 +2,6 @@
 title: AI Tutoring Platform
 company: Coffee AI
 period: May 2025 – Sep 2025
-result: 40% faster platform loading
-stack: [Neo4j, LLM, Markdown data pipeline]
 order: 1
 summary: Rebuilt the data layer of an AI tutor as a knowledge graph, so pages loaded faster and the LLM could reason over connected concepts.
 highlights:
