@@ -21,13 +21,13 @@ import { url } from '../../lib/url';
       <li><a href={`mailto:${site.email}`} class="inline-flex min-h-8 items-center break-all">{site.email}</a></li>
     </ul>
   </div>
-  <div class="card p-7 lg:w-85 lg:shrink-0">
+  <div class="card p-7 lg:w-90 lg:shrink-0">
     <h2 class="eyebrow mb-4.5 !font-mono !font-medium">{site.ui.statsTitle}</h2>
     <dl class="grid grid-cols-2 gap-6">
       {site.stats.map((stat) => (
         <div class="flex flex-col">
           <dt class="order-last mt-2 text-sm leading-snug text-muted">{stat.label}</dt>
-          <dd class="font-heading text-[clamp(1.75rem,8vw,2.375rem)] leading-none font-bold lg:text-[2.25rem]">{stat.value}</dd>
+          <dd class="font-heading text-[clamp(1.75rem,8vw,2.375rem)] leading-none font-bold whitespace-nowrap lg:text-[2.25rem]">{stat.value}</dd>
         </div>
       ))}
     </dl>
