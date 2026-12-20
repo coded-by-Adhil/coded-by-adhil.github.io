@@ -3,18 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import About from '../components/home/About.astro';
 import Contact from '../components/home/Contact.astro';
 import Experience from '../components/home/Experience.astro';
-import ExperienceAt from '../components/home/ExperienceAt.astro';
 import Hero from '../components/home/Hero.astro';
 import Projects from '../components/home/Projects.astro';
 import Skills from '../components/home/Skills.astro';
-import Stats from '../components/home/Stats.astro';
 import { site } from '../lib/content';
 ---
 
 <BaseLayout title={`${site.name} – ${site.title}`} description={site.description}>
   <Hero />
-  <Stats />
-  <ExperienceAt />
   <Experience />
   <Projects />
   <Skills />

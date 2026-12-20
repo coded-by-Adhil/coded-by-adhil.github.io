@@ -15,34 +15,17 @@ export const site = {
   intro:
     "I'm Adhil, a Full-Stack PHP/Laravel Developer with three years of commercial experience shipping production platforms in e-learning, healthcare, ERP and e-commerce, including an AI-powered English learning app and an LLM-powered tutoring platform. MSc Computer Science (Distinction).",
 
-  // Row under the hero
-  quickFacts: ["Full-Stack PHP/Laravel Developer", "London", "Full right to work in the UK", "Available now"],
-
-  // Repository behind this site (footer link)
-  repo: "https://github.com/coded-by-Adhil/portfolio",
-
   // Third line of the link-preview image (public/og.png)
   ogTagline: "150+ institutions · 50–60% faster · AI & Laravel",
 
   // Filter buttons above the projects. Each project lists its own in `categories`.
   projectFilters: ["AI", "EdTech", "ERP", "HealthTech", "E-commerce"],
 
-  // Hero photo (in /public) and the small card that overlaps it
+  // Hero photo (in /public)
   portrait: {
     src: "images/adhil-portrait-800.webp",
     alt: "Adhil P K, Full-Stack PHP/Laravel Developer",
-    cardValue: "150+",
-    cardLabel: "institutions on my LMS work",
   },
-
-  stats: [
-    { value: "150+", label: "institutions on a learning platform I helped build" },
-    { value: "50–60%", label: "faster load times after a backend refactor" },
-    { value: "40%", label: "faster loading on an AI tutoring platform" },
-    { value: "3 yrs", label: "commercial PHP/Laravel experience" },
-  ],
-
-  experienceAt: ["Coffee AI", "Trogon Media", "Sparrow Solutions"],
 
   experience: [
     {
@@ -124,8 +107,6 @@ export const site = {
     email: "Email",
     github: "GitHub",
     linkedin: "LinkedIn",
-    statsTitle: "In numbers",
-    experienceAtTitle: "Experience at",
     projects: { eyebrow: "02 — Projects", heading: "Projects" },
     experience: { eyebrow: "01 — Experience", heading: "Where I've worked" },
     skills: { eyebrow: "03 — Skills", heading: "What I work with" },
@@ -138,7 +119,5 @@ export const site = {
     filterLabel: "Filter projects",
     filterAll: "All",
     filterCount: "Projects shown:",
-    builtWith: "Built with Astro",
-    viewSource: "View source on GitHub",
   },
 };
