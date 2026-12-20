@@ -5,7 +5,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://coded-by-adhil.github.io',
-  base: '/portfolio',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   build: {
