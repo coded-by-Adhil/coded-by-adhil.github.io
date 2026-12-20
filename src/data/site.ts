@@ -27,6 +27,14 @@ export const site = {
   // Filter buttons above the projects. Each project lists its own in `categories`.
   projectFilters: ["AI", "EdTech", "ERP", "HealthTech", "E-commerce"],
 
+  // Hero photo (in /public) and the small card that overlaps it
+  portrait: {
+    src: "images/adhil-portrait-800.webp",
+    alt: "Adhil P K, Full-Stack PHP/Laravel Developer",
+    cardValue: "150+",
+    cardLabel: "institutions on my LMS work",
+  },
+
   stats: [
     { value: "150+", label: "institutions on a learning platform I helped build" },
     { value: "50–60%", label: "faster load times after a backend refactor" },
